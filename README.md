@@ -55,7 +55,7 @@ I like understanding how things work under the hood — from APIs and databases 
 
 ---
 
-## `[01] SELECTED REPOSITORIES`
+## `[01] REPOSITORIES`
 
 <div align="center">
 
@@ -76,7 +76,7 @@ I like understanding how things work under the hood — from APIs and databases 
 
 ---
 
-## `[02] CONTRIBUTION ACTIVITY`
+## `[02] CONTRIBUTION ANALYTICS`
 
 <div align="center">
 

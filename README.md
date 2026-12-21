@@ -3,7 +3,7 @@
 
 <img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/space-shooter.svg" width="100%" alt="Animated pixel-art space shooter: spaceship patrols across the screen" />
 
-# `dharsh0109`
+# `Dharshini R S`
 
 **Software developer · Full-stack builder · Cloud & DevOps explorer**
 

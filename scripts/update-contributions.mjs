@@ -27,7 +27,6 @@ for (const day of days) {
 }
 
 const colors = ["#242936", "#253e61", "#315b91", "#477fbe", "#80b9ff"];
-const pad = 2;
 const cell = 13;
 const gap = 4;
 const step = cell + gap;
@@ -43,7 +42,7 @@ let lastMonth = -1;
 for (let i = 0; i < days.length; i++) {
   const date = new Date(`${days[i].date}T00:00:00Z`);
   const month = date.getUTCMonth();
-  if (month !== lastMonth && date.getUTCDay() === 0 || (i === 0 && firstDay === 0)) {
+  if (month !== lastMonth) {
     monthLabels.push({ x: left + Math.floor((firstDay + i) / 7) * step, label: date.toLocaleString("en", { month: "short", timeZone: "UTC" }) });
     lastMonth = month;
   }

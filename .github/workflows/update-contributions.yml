@@ -35,5 +35,6 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add assets/contribution-2026.svg assets/contribution-stats-2026.svg
             git commit -m "Refresh GitHub contribution analytics"
+            git pull --rebase origin main
             git push
           fi

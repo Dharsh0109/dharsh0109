@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#20232d"/><stop offset="1" stop-color="#171922"/></linearGradient>
+ <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#343949" stroke-width=".55" opacity=".55"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="900" height="260" fill="url(#bg)"/><rect width="900" height="260" fill="url(#grid)"/>
+<g fill="#8cbaff" opacity=".8">
+<circle cx="42" cy="62" r="2"/><circle cx="123" cy="143" r="1.5"/><circle cx="207" cy="54" r="1.5"/><circle cx="280" cy="190" r="2"/><circle cx="358" cy="91" r="1.5"/><circle cx="430" cy="37" r="2"/><circle cx="518" cy="174" r="1.5"/><circle cx="605" cy="73" r="2"/><circle cx="690" cy="207" r="1.5"/><circle cx="773" cy="54" r="2"/><circle cx="852" cy="151" r="1.5"/>
+</g>
+<g fill="none" stroke="#59657d" opacity=".8">
+<path d="M20 38H880M20 226H880"/><path d="M20 42H880" stroke-dasharray="2 8"/>
+</g>
+<g font-family="monospace" font-size="12" fill="#8bb8f4"><text x="26" y="25">SPACE SHOOTER // SYSTEM 7.6</text></g>
+<g font-family="monospace" font-size="11" fill="#a0a4b4"><text x="735" y="25">PILOT: @DHARSH0109</text></g>
+<g id="targets" fill="none" stroke="#66728f" stroke-width="2">
+ <g><rect x="112" y="88" width="13" height="13"/><path d="M116 92h5v5h-5z" fill="#416da8" stroke="none"/><animateTransform attributeName="transform" type="translate" values="0 0;24 13;0 0;-18 -8;0 0" dur="7s" repeatCount="indefinite"/></g>
+ <g><rect x="276" y="145" width="13" height="13"/><path d="M280 149h5v5h-5z" fill="#416da8" stroke="none"/><animateTransform attributeName="transform" type="translate" values="0 0;-18 -14;8 10;0 0" dur="6s" repeatCount="indefinite"/></g>
+ <g><rect x="454" y="76" width="13" height="13"/><path d="M458 80h5v5h-5z" fill="#416da8" stroke="none"/><animateTransform attributeName="transform" type="translate" values="0 0;20 18;-12 5;0 0" dur="8s" repeatCount="indefinite"/></g>
+ <g><rect x="632" y="130" width="13" height="13"/><path d="M636 134h5v5h-5z" fill="#416da8" stroke="none"/><animateTransform attributeName="transform" type="translate" values="0 0;-20 10;16 -12;0 0" dur="6.5s" repeatCount="indefinite"/></g>
+ <g><rect x="790" y="84" width="13" height="13"/><path d="M794 88h5v5h-5z" fill="#416da8" stroke="none"/><animateTransform attributeName="transform" type="translate" values="0 0;14 20;-12 -12;0 0" dur="7.5s" repeatCount="indefinite"/></g>
+</g>
+<g id="ship" filter="url(#glow)">
+ <g fill="#e6eaf5" stroke="#83b8ff" stroke-width="1.5" stroke-linejoin="round">
+  <path d="M0 -22L-8 -7L-19 8L-7 5L-7 17L7 17L7 5L19 8L8 -7Z"/>
+ </g><path d="M-3 -8H3V7H-3Z" fill="#d94dbd"/>
+ <path d="M-4 17h3v8h-3zM2 17h3v8H2z" fill="#ffc65a"/>
+ <path d="M0 -26V-52" stroke="#72b5ff" stroke-width="2"/>
+ <animateTransform attributeName="transform" type="translate" values="85 188;250 170;430 203;620 177;810 194;620 210;430 178;250 205;85 188" dur="13s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
+</g>
+<g font-family="monospace" font-size="11" fill="#8790a5"><text x="26" y="247">MOVE  //  DODGE  //  BUILD</text><text x="780" y="247">SECTOR: LIVE</text></g>
+</svg>

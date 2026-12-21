@@ -162,3 +162,5 @@ console.log(JSON.stringify({
   activeDays,
   updated: todayISO
 }));
+
+// Refresh uses one GitHub contribution query per calendar year for lifetime accuracy.

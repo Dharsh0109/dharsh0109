@@ -80,16 +80,18 @@ I like understanding how things work under the hood — from APIs and databases 
 
 <div align="center">
 
-<img src="https://github-readme-stats.vercel.app/api?username=Dharsh0109&show_icons=true&hide_border=true&bg_color=20232d&title_color=e9eaf2&icon_color=82b5ff&text_color=b8bdca&ring_color=d94dbd" height="165" alt="GitHub profile statistics" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dharsh0109&layout=compact&hide_border=true&bg_color=20232d&title_color=e9eaf2&text_color=b8bdca" height="165" alt="Most used programming languages" />
+<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-stats-2026.svg" width="49%" alt="Actual GitHub contributions in the current year to date" />
+<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dharsh0109&layout=compact&hide_border=true&bg_color=20232d&title_color=e9eaf2&text_color=b8bdca" width="49%" alt="Most used programming languages" />
 
 </div>
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Dharsh0109&bg_color=20232d&color=b8bdca&line=82b5ff&point=d94dbd&area=true&hide_border=true" width="100%" alt="GitHub contribution activity graph" />
+<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-2026.svg" width="100%" alt="Daily GitHub contribution calendar for the current year to date" />
 
 </div>
+
+<sub>Contribution totals and the calendar are generated from your public GitHub contribution history and refreshed automatically every day using GitHub Actions.</sub>
 
 ---
 

@@ -14,7 +14,6 @@
 
 </div>
 
----
 
 <table>
 <tr>
@@ -66,9 +65,8 @@ I like understanding how things work under the hood — from APIs and databases 
 ![Docker](https://img.shields.io/badge/Docker-20232d?style=for-the-badge&logo=docker&logoColor=2496ED)
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-20232d?style=for-the-badge&logo=kubernetes&logoColor=326CE5)
 
----
 
-## `[01] CONTRIBUTION ANALYTICS`
+## `CONTRIBUTION ANALYTICS`
 
 <div align="center">
 

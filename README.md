@@ -89,9 +89,6 @@ I like understanding how things work under the hood — from APIs and databases 
 <img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-2026.svg" width="100%" alt="Daily GitHub contribution calendar for the current year to date" />
 
 </div>
-
-<sub>Lifetime commit totals are summed year-by-year from your GitHub account creation date. The calendar shows public contributions for the current year to date. GitHub does not include private activity unless private contribution sharing and suitable authorization are enabled. GitHub Actions refreshes these cards daily.</sub>
-
 ---
 
 <div align="center">

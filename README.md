@@ -96,7 +96,6 @@ I like understanding how things work under the hood — from APIs and databases 
 
 <br />
 
----
 
 <div align="center">
 

@@ -68,28 +68,7 @@ I like understanding how things work under the hood — from APIs and databases 
 
 ---
 
-## `[01] REPOSITORIES`
-
-<div align="center">
-
-<a href="https://github.com/Dharsh0109/AvianShield">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Dharsh0109&repo=AvianShield&theme=github_dark&hide_border=true&bg_color=20232d&title_color=e9eaf2&icon_color=82b5ff&text_color=b8bdca" width="49%" alt="AvianShield repository card" />
-</a>
-<a href="https://github.com/Dharsh0109/FocusHub">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Dharsh0109&repo=FocusHub&theme=github_dark&hide_border=true&bg_color=20232d&title_color=e9eaf2&icon_color=d94dbd&text_color=b8bdca" width="49%" alt="FocusHub repository card" />
-</a>
-<a href="https://github.com/Dharsh0109/Personal-Portfolio">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Dharsh0109&repo=Personal-Portfolio&theme=github_dark&hide_border=true&bg_color=20232d&title_color=e9eaf2&icon_color=68d391&text_color=b8bdca" width="49%" alt="Personal Portfolio repository card" />
-</a>
-<a href="https://github.com/Dharsh0109/SpendWise">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=Dharsh0109&repo=SpendWise&theme=github_dark&hide_border=true&bg_color=20232d&title_color=e9eaf2&icon_color=ffd166&text_color=b8bdca" width="49%" alt="SpendWise repository card" />
-</a>
-
-</div>
-
----
-
-## `[02] CONTRIBUTION ANALYTICS`
+## `[01] CONTRIBUTION ANALYTICS`
 
 <div align="center">
 
@@ -100,7 +79,7 @@ I like understanding how things work under the hood — from APIs and databases 
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-2026.svg" width="100%" alt="Daily GitHub contribution calendar for the current year to date" />
+<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-2026.svg" width="100%" alt="Weekly GitHub contribution trend graph for the current year to date" />
 
 </div>
 ---

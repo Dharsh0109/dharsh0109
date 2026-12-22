@@ -66,7 +66,7 @@ I like understanding how things work under the hood — from APIs and databases 
 ![Kubernetes](https://img.shields.io/badge/Kubernetes-20232d?style=for-the-badge&logo=kubernetes&logoColor=326CE5)
 
 
-## [01] CONTRIBUTION ANALYTICS
+### `CONTRIBUTION ANALYTICS`
 
 <div align="center">
 
@@ -86,7 +86,7 @@ I like understanding how things work under the hood — from APIs and databases 
 
 <br />
 
-## [02] GITHUB STREAK TRACKER
+### `GITHUB STREAK TRACKER`
 
 <div align="center">
 

@@ -39,18 +39,32 @@ I like understanding how things work under the hood — from APIs and databases 
 
 ### `DISK // CURRENT TOOLKIT`
 
-![Java](https://img.shields.io/badge/Java-20232d?style=flat-square&logo=openjdk&logoColor=E76F00)
-![JavaScript](https://img.shields.io/badge/JavaScript-20232d?style=flat-square&logo=javascript)
-![TypeScript](https://img.shields.io/badge/TypeScript-20232d?style=flat-square&logo=typescript)
-![React](https://img.shields.io/badge/React-20232d?style=flat-square&logo=react)
-![Node.js](https://img.shields.io/badge/Node.js-20232d?style=flat-square&logo=nodedotjs)
-![Express](https://img.shields.io/badge/Express-20232d?style=flat-square&logo=express&logoColor=white)
-![Python](https://img.shields.io/badge/Python-20232d?style=flat-square&logo=python)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-20232d?style=flat-square&logo=postgresql)
-![MongoDB](https://img.shields.io/badge/MongoDB-20232d?style=flat-square&logo=mongodb)
-![Docker](https://img.shields.io/badge/Docker-20232d?style=flat-square&logo=docker)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-20232d?style=flat-square&logo=kubernetes)
-![AWS](https://img.shields.io/badge/AWS-20232d?style=flat-square&logo=amazonaws)
+**01 // PROGRAMMING LANGUAGES**
+
+![Java](https://img.shields.io/badge/Java-20232d?style=for-the-badge&logo=openjdk&logoColor=E76F00)
+![JavaScript](https://img.shields.io/badge/JavaScript-20232d?style=for-the-badge&logo=javascript&logoColor=F7DF1E)
+![TypeScript](https://img.shields.io/badge/TypeScript-20232d?style=for-the-badge&logo=typescript&logoColor=3178C6)
+![Python](https://img.shields.io/badge/Python-20232d?style=for-the-badge&logo=python&logoColor=3776AB)
+
+**02 // FRONTEND**
+
+![React](https://img.shields.io/badge/React-20232d?style=for-the-badge&logo=react&logoColor=61DAFB)
+
+**03 // BACKEND**
+
+![Node.js](https://img.shields.io/badge/Node.js-20232d?style=for-the-badge&logo=nodedotjs&logoColor=5FA04E)
+![Express](https://img.shields.io/badge/Express-20232d?style=for-the-badge&logo=express&logoColor=white)
+
+**04 // DATABASES**
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-20232d?style=for-the-badge&logo=postgresql&logoColor=4169E1)
+![MongoDB](https://img.shields.io/badge/MongoDB-20232d?style=for-the-badge&logo=mongodb&logoColor=47A248)
+
+**05 // CLOUD & DEVOPS**
+
+![AWS](https://img.shields.io/badge/AWS-20232d?style=for-the-badge&logo=amazonaws&logoColor=FF9900)
+![Docker](https://img.shields.io/badge/Docker-20232d?style=for-the-badge&logo=docker&logoColor=2496ED)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-20232d?style=for-the-badge&logo=kubernetes&logoColor=326CE5)
 
 ---
 

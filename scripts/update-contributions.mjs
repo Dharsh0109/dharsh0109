@@ -158,9 +158,60 @@ const card = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" v
 <text x="350" y="132" font-family="monospace" font-size="10" fill="#aeb6c5">COMMITS IN ${currentYear}</text>
 </svg>`;
 
+async function githubRest(url) {
+  const response = await fetch(url, {
+    headers: {
+      Authorization: `Bearer ${TOKEN}`,
+      Accept: "application/vnd.github+json",
+      "X-GitHub-Api-Version": "2022-11-28",
+      "User-Agent": "Dharsh0109-Profile-Analytics"
+    }
+  });
+  if (!response.ok) throw new Error(`GitHub REST error ${response.status}: ${url}`);
+  return response.json();
+}
+
+const repositories = await githubRest(`https://api.github.com/users/${USERNAME}/repos?per_page=100&type=owner`);
+const languageTotals = new Map();
+for (const repository of repositories.filter(item => !item.fork)) {
+  const languages = await githubRest(`https://api.github.com/repos/${USERNAME}/${repository.name}/languages`);
+  for (const [language, bytes] of Object.entries(languages)) {
+    languageTotals.set(language, (languageTotals.get(language) ?? 0) + bytes);
+  }
+}
+const languageRows = [...languageTotals.entries()]
+  .sort((a,b) => b[1]-a[1])
+  .slice(0,6);
+const languageBytes = languageRows.reduce((sum,item)=>sum+item[1],0) || 1;
+const languagePalette = ["#80b9ff","#d94dbd","#f0c36a","#78c9a5","#a78bfa","#e58b63"];
+let languageX = 24;
+const languageBar = languageRows.map(([name,bytes],index) => {
+  const width = 492 * bytes / languageBytes;
+  const segment = `<rect x="${languageX.toFixed(2)}" y="59" width="${width.toFixed(2)}" height="12" rx="3" fill="${languagePalette[index]}"/>`;
+  languageX += width;
+  return segment;
+}).join("");
+const languageLegend = languageRows.map(([name,bytes],index) => {
+  const x = index % 2 === 0 ? 24 : 282;
+  const y = 98 + Math.floor(index/2)*23;
+  const percent = (bytes/languageBytes*100).toFixed(1);
+  return `<circle cx="${x}" cy="${y-3}" r="4" fill="${languagePalette[index]}"/><text x="${x+12}" y="${y}" class="language">${name}</text><text x="${x+238}" y="${y}" text-anchor="end" class="percent">${percent}%</text>`;
+}).join("");
+const languageCard = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" viewBox="0 0 540 165">
+<rect width="540" height="165" rx="12" fill="#20232d"/><rect x="1" y="1" width="538" height="163" rx="11" fill="none" stroke="#596273"/>
+<text x="24" y="29" font-family="monospace" font-size="12" font-weight="700" fill="#e9eaf2">LANGUAGE DISTRIBUTION // PUBLIC REPOS</text>
+<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">TOP ${languageRows.length}</text>
+<path d="M24 42H516" stroke="#414858"/>
+<rect x="24" y="59" width="492" height="12" rx="3" fill="#343b4a"/>
+${languageBar}
+<style>.language{font:11px monospace;fill:#e9eaf2}.percent{font:10px monospace;fill:#aeb6c5}</style>
+${languageLegend}
+</svg>`;
+
 await mkdir("assets", { recursive: true });
 await writeFile("assets/contribution-2026.svg", graph);
 await writeFile("assets/contribution-stats-2026.svg", card);
+await writeFile("assets/language-stats.svg", languageCard);
 console.log(JSON.stringify({
   accountCreatedAt: user.createdAt,
   lifetimePublicCommits: lifetimeCommits,
@@ -168,6 +219,7 @@ console.log(JSON.stringify({
   ytdContributions,
   ytdCommits,
   activeDays,
+  languageBreakdown: languageRows.map(([name,bytes]) => ({name, percentage: Number((bytes/languageBytes*100).toFixed(1))})),
   updated: todayISO
 }));
 

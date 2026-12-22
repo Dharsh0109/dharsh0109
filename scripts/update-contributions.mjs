@@ -56,6 +56,8 @@ const yearlyQuery = `
 `;
 
 let lifetimeCommits = 0;
+let lifetimeContributions = 0;
+const allContributionDays = [];
 let currentYearCollection = null;
 
 for (let year = firstYear; year <= currentYear; year++) {
@@ -73,6 +75,8 @@ for (let year = firstYear; year <= currentYear; year++) {
   });
   const collection = data.user.contributionsCollection;
   lifetimeCommits += collection.totalCommitContributions;
+  lifetimeContributions += collection.contributionCalendar.totalContributions;
+  allContributionDays.push(...collection.contributionCalendar.weeks.flatMap(week => week.contributionDays));
   if (year === currentYear) currentYearCollection = collection;
 }
 
@@ -84,6 +88,55 @@ const days = calendar.weeks.flatMap(week => week.contributionDays)
 
 if (!days.length) throw new Error("GitHub returned no contribution days for the current year.");
 
+const uniqueDays = [...new Map(allContributionDays.map(day => [day.date, day])).values()]
+  .sort((a,b) => a.date.localeCompare(b.date));
+const activeDates = uniqueDays.filter(day => day.contributionCount > 0).map(day => day.date);
+let longestStreak = { count: 0, from: null, to: null };
+let run = null;
+for (const date of activeDates) {
+  const previous = run ? new Date(`${run.to}T00:00:00Z`) : null;
+  const current = new Date(`${date}T00:00:00Z`);
+  const consecutive = previous && (current - previous) === 86400000;
+  if (!consecutive) run = { count: 1, from: date, to: date };
+  else { run.count++; run.to = date; }
+  if (run.count > longestStreak.count) longestStreak = { ...run };
+}
+const lastActiveDate = activeDates.at(-1) ?? null;
+const todayDate = new Date(`${todayISO}T00:00:00Z`);
+const lastActiveAge = lastActiveDate
+  ? Math.floor((todayDate - new Date(`${lastActiveDate}T00:00:00Z`)) / 86400000)
+  : Infinity;
+let currentStreak = 0;
+if (lastActiveAge <= 1) {
+  let expected = new Date(`${lastActiveDate}T00:00:00Z`);
+  for (let i = activeDates.length - 1; i >= 0; i--) {
+    const date = new Date(`${activeDates[i]}T00:00:00Z`);
+    if (date.getTime() !== expected.getTime()) break;
+    currentStreak++;
+    expected = new Date(expected.getTime() - 86400000);
+  }
+}
+const formatDate = date => date
+  ? new Date(`${date}T00:00:00Z`).toLocaleDateString("en", {day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"})
+  : "NOT YET";
+const streakCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="220" viewBox="0 0 1080 220">
+<rect width="1080" height="220" rx="12" fill="#20232d"/><rect x="1" y="1" width="1078" height="218" rx="11" fill="none" stroke="#596273"/>
+<text x="26" y="30" font-family="monospace" font-size="13" font-weight="700" fill="#e9eaf2">GITHUB STREAK TRACKER // SINCE JOINING</text>
+<text x="1054" y="30" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">UPDATED ${todayISO}</text>
+<path d="M26 44H1054" stroke="#414858"/>
+<text x="28" y="91" font-family="monospace" font-size="38" font-weight="700" fill="#d94dbd">${currentStreak}</text>
+<text x="30" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">CURRENT STREAK · DAYS</text>
+<path d="M350 61V190M710 61V190" stroke="#414858"/>
+<text x="380" y="91" font-family="monospace" font-size="38" font-weight="700" fill="#80b9ff">${longestStreak.count}</text>
+<text x="382" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">LONGEST STREAK · DAYS</text>
+<text x="382" y="143" font-family="monospace" font-size="11" fill="#e9eaf2">FROM  ${formatDate(longestStreak.from)}</text>
+<text x="382" y="164" font-family="monospace" font-size="11" fill="#e9eaf2">TO    ${formatDate(longestStreak.to)}</text>
+<text x="744" y="91" font-family="monospace" font-size="30" font-weight="700" fill="#f0c36a">${activeDates.length.toLocaleString("en-US")}</text>
+<text x="746" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">ACTIVE DAYS · LIFETIME</text>
+<text x="744" y="151" font-family="monospace" font-size="23" font-weight="700" fill="#78c9a5">${lifetimeContributions.toLocaleString("en-US")}</text>
+<text x="746" y="171" font-family="monospace" font-size="10" fill="#aeb6c5">TOTAL CONTRIBUTIONS · LIFETIME</text>
+<text x="28" y="190" font-family="monospace" font-size="10" fill="#929bad">STREAKS COUNT CONSECUTIVE DAYS WITH AT LEAST ONE GITHUB CONTRIBUTION</text>
+</svg>`;
 const ytdContributions = calendar.totalContributions;
 const ytdCommits = currentYearCollection.totalCommitContributions;
 const activeDays = days.filter(day => day.contributionCount > 0).length;
@@ -212,9 +265,14 @@ await mkdir("assets", { recursive: true });
 await writeFile("assets/contribution-2026.svg", graph);
 await writeFile("assets/contribution-stats-2026.svg", card);
 await writeFile("assets/language-stats.svg", languageCard);
+await writeFile("assets/streak-stats.svg", streakCard);
 console.log(JSON.stringify({
   accountCreatedAt: user.createdAt,
   lifetimePublicCommits: lifetimeCommits,
+  lifetimeContributions,
+  currentStreak,
+  longestStreak,
+  activeDaysLifetime: activeDates.length,
   year: currentYear,
   ytdContributions,
   ytdCommits,

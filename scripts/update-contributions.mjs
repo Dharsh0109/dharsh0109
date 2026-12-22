@@ -121,21 +121,21 @@ const formatDate = date => date
   : "NOT YET";
 const streakCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="220" viewBox="0 0 1080 220">
 <rect width="1080" height="220" rx="12" fill="#20232d"/><rect x="1" y="1" width="1078" height="218" rx="11" fill="none" stroke="#596273"/>
-<text x="26" y="30" font-family="monospace" font-size="13" font-weight="700" fill="#e9eaf2">GITHUB STREAK TRACKER // SINCE JOINING</text>
-<text x="1054" y="30" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">UPDATED ${todayISO}</text>
+<text x="26" y="30" font-family="monospace" font-size="14" font-weight="700" fill="#e9eaf2">GITHUB STREAK TRACKER // SINCE JOINING</text>
+<text x="1054" y="30" text-anchor="end" font-family="monospace" font-size="11" fill="#929bad">UPDATED ${todayISO}</text>
 <path d="M26 44H1054" stroke="#414858"/>
 <text x="28" y="91" font-family="monospace" font-size="38" font-weight="700" fill="#d94dbd">${currentStreak}</text>
-<text x="30" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">CURRENT STREAK · DAYS</text>
+<text x="30" y="111" font-family="monospace" font-size="12" fill="#aeb6c5">CURRENT STREAK · DAYS</text>
 <path d="M350 61V190M710 61V190" stroke="#414858"/>
 <text x="380" y="91" font-family="monospace" font-size="38" font-weight="700" fill="#80b9ff">${longestStreak.count}</text>
-<text x="382" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">LONGEST STREAK · DAYS</text>
-<text x="382" y="143" font-family="monospace" font-size="11" fill="#e9eaf2">FROM  ${formatDate(longestStreak.from)}</text>
-<text x="382" y="164" font-family="monospace" font-size="11" fill="#e9eaf2">TO    ${formatDate(longestStreak.to)}</text>
+<text x="382" y="111" font-family="monospace" font-size="12" fill="#aeb6c5">LONGEST STREAK · DAYS</text>
+<text x="382" y="143" font-family="monospace" font-size="12" fill="#e9eaf2">FROM  ${formatDate(longestStreak.from)}</text>
+<text x="382" y="164" font-family="monospace" font-size="12" fill="#e9eaf2">TO    ${formatDate(longestStreak.to)}</text>
 <text x="744" y="91" font-family="monospace" font-size="30" font-weight="700" fill="#f0c36a">${activeDates.length.toLocaleString("en-US")}</text>
-<text x="746" y="111" font-family="monospace" font-size="10" fill="#aeb6c5">ACTIVE DAYS · LIFETIME</text>
+<text x="746" y="111" font-family="monospace" font-size="12" fill="#aeb6c5">ACTIVE DAYS · LIFETIME</text>
 <text x="744" y="151" font-family="monospace" font-size="23" font-weight="700" fill="#78c9a5">${lifetimeContributions.toLocaleString("en-US")}</text>
-<text x="746" y="171" font-family="monospace" font-size="10" fill="#aeb6c5">TOTAL CONTRIBUTIONS · LIFETIME</text>
-<text x="28" y="190" font-family="monospace" font-size="10" fill="#929bad">STREAKS COUNT CONSECUTIVE DAYS WITH AT LEAST ONE GITHUB CONTRIBUTION</text>
+<text x="746" y="171" font-family="monospace" font-size="12" fill="#aeb6c5">TOTAL CONTRIBUTIONS · LIFETIME</text>
+<text x="28" y="190" font-family="monospace" font-size="11" fill="#929bad">STREAKS COUNT CONSECUTIVE DAYS WITH AT LEAST ONE GITHUB CONTRIBUTION</text>
 </svg>`;
 const ytdContributions = calendar.totalContributions;
 const ytdCommits = currentYearCollection.totalCommitContributions;
@@ -188,7 +188,7 @@ const graph = `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="190"
 <path d="M1 42H1119" stroke="#414858"/>
 <text x="24" y="27" class="title">WEEKLY CONTRIBUTION TREND // ${currentYear}</text>
 <text x="1096" y="27" text-anchor="end" class="meta">UPDATED ${todayISO}</text>
-<style>.title{font:700 13px monospace;fill:#e9eaf2;letter-spacing:1px}.meta,.axis,.legend{font:10px monospace;fill:#929bad}</style>
+<style>.title{font:700 14px monospace;fill:#e9eaf2;letter-spacing:1px}.meta,.axis,.legend{font:11px monospace;fill:#929bad}</style>
 ${grid}
 <path d="${areaPath}" fill="#477fbe" opacity="0.16"/>
 <path d="${linePath}" fill="none" stroke="#80b9ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -200,15 +200,15 @@ ${monthTicks.join("")}
 
 const card = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" viewBox="0 0 540 165">
 <rect width="540" height="165" rx="12" fill="#20232d"/><rect x="1" y="1" width="538" height="163" rx="11" fill="none" stroke="#596273"/>
-<text x="24" y="29" font-family="monospace" font-size="12" font-weight="700" fill="#e9eaf2">ACCOUNT TOTALS // SINCE JOINING</text>
-<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">SINCE ${user.createdAt.slice(0,10)}</text>
+<text x="24" y="29" font-family="monospace" font-size="13" font-weight="700" fill="#e9eaf2">ACCOUNT TOTALS // SINCE JOINING</text>
+<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="11" fill="#929bad">SINCE ${user.createdAt.slice(0,10)}</text>
 <path d="M24 42H516" stroke="#414858"/>
 <text x="24" y="92" font-family="monospace" font-size="35" font-weight="700" fill="#80b9ff">${lifetimeCommits.toLocaleString("en-US")}</text>
-<text x="26" y="113" font-family="monospace" font-size="10" fill="#aeb6c5">LIFETIME PUBLIC COMMITS</text>
+<text x="26" y="113" font-family="monospace" font-size="11" fill="#aeb6c5">LIFETIME PUBLIC COMMITS</text>
 <text x="294" y="83" font-family="monospace" font-size="25" font-weight="700" fill="#d94dbd">${ytdContributions.toLocaleString("en-US")}</text>
-<text x="294" y="101" font-family="monospace" font-size="10" fill="#aeb6c5">${currentYear} CONTRIBUTIONS</text>
+<text x="294" y="101" font-family="monospace" font-size="11" fill="#aeb6c5">${currentYear} CONTRIBUTIONS</text>
 <text x="294" y="132" font-family="monospace" font-size="15" font-weight="700" fill="#e9eaf2">${ytdCommits.toLocaleString("en-US")}</text>
-<text x="350" y="132" font-family="monospace" font-size="10" fill="#aeb6c5">COMMITS IN ${currentYear}</text>
+<text x="350" y="132" font-family="monospace" font-size="11" fill="#aeb6c5">COMMITS IN ${currentYear}</text>
 </svg>`;
 
 async function githubRest(url) {
@@ -252,12 +252,12 @@ const languageLegend = languageRows.map(([name,bytes],index) => {
 }).join("");
 const languageCard = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" viewBox="0 0 540 165">
 <rect width="540" height="165" rx="12" fill="#20232d"/><rect x="1" y="1" width="538" height="163" rx="11" fill="none" stroke="#596273"/>
-<text x="24" y="29" font-family="monospace" font-size="12" font-weight="700" fill="#e9eaf2">LANGUAGE DISTRIBUTION // PUBLIC REPOS</text>
-<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">TOP ${languageRows.length}</text>
+<text x="24" y="29" font-family="monospace" font-size="13" font-weight="700" fill="#e9eaf2">LANGUAGE DISTRIBUTION // PUBLIC REPOS</text>
+<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="11" fill="#929bad">TOP ${languageRows.length}</text>
 <path d="M24 42H516" stroke="#414858"/>
 <rect x="24" y="59" width="492" height="12" rx="3" fill="#343b4a"/>
 ${languageBar}
-<style>.language{font:11px monospace;fill:#e9eaf2}.percent{font:10px monospace;fill:#aeb6c5}</style>
+<style>.language{font:12px monospace;fill:#e9eaf2}.percent{font:11px monospace;fill:#aeb6c5}</style>
 ${languageLegend}
 </svg>`;
 

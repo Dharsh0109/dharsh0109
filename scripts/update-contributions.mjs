@@ -87,54 +87,62 @@ if (!days.length) throw new Error("GitHub returned no contribution days for the 
 const ytdContributions = calendar.totalContributions;
 const ytdCommits = currentYearCollection.totalCommitContributions;
 const activeDays = days.filter(day => day.contributionCount > 0).length;
-const maxCount = Math.max(1, ...days.map(day => day.contributionCount));
-const colors = ["#242936", "#253e61", "#315b91", "#477fbe", "#80b9ff"];
-const cell = 13, gap = 4, step = cell + gap;
-const firstDay = new Date(`${currentYear}-01-01T00:00:00Z`).getUTCDay();
-const left = 48, top = 62;
 const yearStartMs = Date.parse(`${currentYear}-01-01T00:00:00Z`);
-
-const monthLabels = [];
-let previousMonth = -1;
+const weekMap = new Map();
 for (const day of days) {
-  const date = new Date(`${day.date}T00:00:00Z`);
-  const month = date.getUTCMonth();
-  if (month !== previousMonth) {
-    const index = Math.round((Date.parse(`${day.date}T00:00:00Z`) - yearStartMs) / 86400000);
-    monthLabels.push({
-      x: left + Math.floor((firstDay + index) / 7) * step,
-      label: date.toLocaleString("en", { month: "short", timeZone: "UTC" })
-    });
-    previousMonth = month;
-  }
+  const index = Math.floor((Date.parse(`${day.date}T00:00:00Z`) - yearStartMs) / 86400000);
+  const week = Math.floor(index / 7);
+  const current = weekMap.get(week) ?? { total: 0, first: day.date, last: day.date };
+  current.total += day.contributionCount;
+  current.last = day.date;
+  weekMap.set(week, current);
 }
-const monthText = monthLabels.map(({x,label}) =>
-  `<text x="${x}" y="43" class="month">${label}</text>`
-).join("");
-const dayLabels = ["S","M","T","W","T","F","S"].map((label,i) =>
-  i % 2 ? `<text x="24" y="${top + i * step + 10}" class="day">${label}</text>` : ""
-).join("");
-
-const cells = days.map(day => {
-  const index = Math.round((Date.parse(`${day.date}T00:00:00Z`) - yearStartMs) / 86400000);
-  const offset = firstDay + index;
-  const x = left + Math.floor(offset / 7) * step;
-  const y = top + (offset % 7) * step;
-  const count = day.contributionCount;
-  const level = count === 0 ? 0 : Math.min(4, Math.ceil(count / maxCount * 4));
-  return `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${colors[level]}"><title>${day.date}: ${count} contributions</title></rect>`;
+const weeklyTotals = [...weekMap.entries()].sort((a,b)=>a[0]-b[0]).map(([week,value]) => ({
+  week, total: value.total, label: `${value.first} – ${value.last}`
+}));
+const maxWeekly = Math.max(1, ...weeklyTotals.map(item => item.total));
+const chart = { left: 70, right: 1080, top: 58, bottom: 145 };
+const plotWidth = chart.right - chart.left;
+const plotHeight = chart.bottom - chart.top;
+const points = weeklyTotals.map((item, index) => ({
+  x: chart.left + (index / Math.max(1, weeklyTotals.length - 1)) * plotWidth,
+  y: chart.bottom - (item.total / maxWeekly) * plotHeight,
+  ...item
+}));
+const linePath = points.map((point, index) =>
+  `${index === 0 ? "M" : "L"} ${point.x.toFixed(1)} ${point.y.toFixed(1)}`
+).join(" ");
+const areaPath = `${linePath} L ${chart.right} ${chart.bottom} L ${chart.left} ${chart.bottom} Z`;
+const grid = [0, 0.25, 0.5, 0.75, 1].map(fraction => {
+  const y = chart.bottom - fraction * plotHeight;
+  const value = Math.round(maxWeekly * fraction);
+  return `<line x1="${chart.left}" y1="${y}" x2="${chart.right}" y2="${y}" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="${y + 3}" text-anchor="end" class="axis">${value}</text>`;
 }).join("");
-
+const monthTicks = [];
+for (let month = 0; month < 12; month++) {
+  const date = new Date(Date.UTC(currentYear, month, 1));
+  if (date > now) break;
+  const dayIndex = Math.floor((date.getTime() - yearStartMs) / 86400000);
+  const weekIndex = Math.floor(dayIndex / 7);
+  const x = chart.left + (weekIndex / Math.max(1, weeklyTotals.length - 1)) * plotWidth;
+  monthTicks.push(`<text x="${x}" y="164" text-anchor="middle" class="axis">${date.toLocaleString("en", {month:"short",timeZone:"UTC"})}</text>`);
+}
+const circles = points.map(point =>
+  `<circle cx="${point.x.toFixed(1)}" cy="${point.y.toFixed(1)}" r="3" fill="#d94dbd"><title>${point.label}: ${point.total} contributions</title></circle>`
+).join("");
 const graph = `<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="190" viewBox="0 0 1120 190">
 <rect width="1120" height="190" rx="12" fill="#20232d"/>
 <path d="M1 42H1119" stroke="#414858"/>
-<text x="24" y="27" class="title">CONTRIBUTION ACTIVITY // ${currentYear}</text>
+<text x="24" y="27" class="title">WEEKLY CONTRIBUTION TREND // ${currentYear}</text>
 <text x="1096" y="27" text-anchor="end" class="meta">UPDATED ${todayISO}</text>
-<style>.title{font:700 13px monospace;fill:#e9eaf2;letter-spacing:1px}.meta,.month,.day,.legend{font:10px monospace;fill:#929bad}</style>
-${monthText}${dayLabels}${cells}
-<text x="24" y="178" class="legend">${ytdContributions.toLocaleString("en-US")} CONTRIBUTIONS IN ${currentYear}</text>
-<text x="1096" y="178" text-anchor="end" class="legend">LESS  ▪ ▪ ▪ ▪  MORE</text>
-<rect x="980" y="168" width="9" height="9" rx="2" fill="${colors[0]}"/><rect x="994" y="168" width="9" height="9" rx="2" fill="${colors[1]}"/><rect x="1008" y="168" width="9" height="9" rx="2" fill="${colors[2]}"/><rect x="1022" y="168" width="9" height="9" rx="2" fill="${colors[3]}"/><rect x="1036" y="168" width="9" height="9" rx="2" fill="${colors[4]}"/>
+<style>.title{font:700 13px monospace;fill:#e9eaf2;letter-spacing:1px}.meta,.axis,.legend{font:10px monospace;fill:#929bad}</style>
+${grid}
+<path d="${areaPath}" fill="#477fbe" opacity="0.16"/>
+<path d="${linePath}" fill="none" stroke="#80b9ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+${circles}
+${monthTicks.join("")}
+<text x="24" y="183" class="legend">${ytdContributions.toLocaleString("en-US")} TOTAL CONTRIBUTIONS · ${weeklyTotals.length} WEEKS TRACKED</text>
+<text x="1096" y="183" text-anchor="end" class="legend">WEEKLY CONTRIBUTIONS</text>
 </svg>`;
 
 const card = `<svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" viewBox="0 0 540 165">

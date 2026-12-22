@@ -71,7 +71,7 @@ I like understanding how things work under the hood — from APIs and databases 
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-stats-2026.svg" width="49%" alt="Actual GitHub contributions in the current year to date" />
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Dharsh0109&layout=compact&hide_border=true&bg_color=20232d&title_color=e9eaf2&text_color=b8bdca" width="49%" alt="Most used programming languages" />
+<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/language-stats.svg" width="49%" alt="Most used programming languages" />
 
 </div>
 

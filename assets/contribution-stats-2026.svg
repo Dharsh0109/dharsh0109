@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="540" height="165" viewBox="0 0 540 165">
 <rect width="540" height="165" rx="12" fill="#20232d"/><rect x="1" y="1" width="538" height="163" rx="11" fill="none" stroke="#596273"/>
-<text x="24" y="29" font-family="monospace" font-size="12" font-weight="700" fill="#e9eaf2">ACCOUNT TOTALS // SINCE JOINING</text>
-<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="10" fill="#929bad">SINCE 2024-11-18</text>
+<text x="24" y="29" font-family="monospace" font-size="13" font-weight="700" fill="#e9eaf2">ACCOUNT TOTALS // SINCE JOINING</text>
+<text x="516" y="29" text-anchor="end" font-family="monospace" font-size="11" fill="#929bad">SINCE 2024-11-18</text>
 <path d="M24 42H516" stroke="#414858"/>
-<text x="24" y="92" font-family="monospace" font-size="35" font-weight="700" fill="#80b9ff">84</text>
-<text x="26" y="113" font-family="monospace" font-size="10" fill="#aeb6c5">LIFETIME PUBLIC COMMITS</text>
-<text x="294" y="83" font-family="monospace" font-size="25" font-weight="700" fill="#d94dbd">96</text>
-<text x="294" y="101" font-family="monospace" font-size="10" fill="#aeb6c5">2026 CONTRIBUTIONS</text>
-<text x="294" y="132" font-family="monospace" font-size="15" font-weight="700" fill="#e9eaf2">73</text>
-<text x="350" y="132" font-family="monospace" font-size="10" fill="#aeb6c5">COMMITS IN 2026</text>
+<text x="24" y="92" font-family="monospace" font-size="35" font-weight="700" fill="#80b9ff">86</text>
+<text x="26" y="113" font-family="monospace" font-size="11" fill="#aeb6c5">LIFETIME PUBLIC COMMITS</text>
+<text x="294" y="83" font-family="monospace" font-size="25" font-weight="700" fill="#d94dbd">98</text>
+<text x="294" y="101" font-family="monospace" font-size="11" fill="#aeb6c5">2026 CONTRIBUTIONS</text>
+<text x="294" y="132" font-family="monospace" font-size="15" font-weight="700" fill="#e9eaf2">75</text>
+<text x="350" y="132" font-family="monospace" font-size="11" fill="#aeb6c5">COMMITS IN 2026</text>
 </svg>

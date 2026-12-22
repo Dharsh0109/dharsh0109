@@ -10,7 +10,6 @@
 *Building useful things, learning out loud, and shipping one commit at a time.*
 
 [![GitHub](https://img.shields.io/badge/GitHub-@Dharsh0109-20232d?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Dharsh0109)
-[![Repositories](https://img.shields.io/badge/Explore-My%20Repositories-d94dbd?style=for-the-badge&logo=github)](https://github.com/Dharsh0109?tab=repositories)
 [![LinkedIn](https://img.shields.io/badge/Connect-LinkedIn-20232d?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/)
 
 </div>

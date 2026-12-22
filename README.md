@@ -80,6 +80,14 @@ I like understanding how things work under the hood — from APIs and databases 
 <img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/contribution-2026.svg" width="100%" alt="Weekly GitHub contribution trend graph for the current year to date" />
 
 </div>
+## `GITHUB STREAK TRACKER`
+
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/Dharsh0109/dharsh0109/main/assets/streak-stats.svg" width="100%" alt="Automatically updated GitHub current streak, longest streak with dates, lifetime active days and total contributions" />
+
+</div>
+
 ---
 
 <div align="center">

@@ -2,13 +2,13 @@
 <rect width="1120" height="190" rx="12" fill="#20232d"/>
 <path d="M1 42H1119" stroke="#414858"/>
 <text x="24" y="27" class="title">WEEKLY CONTRIBUTION TREND // 2027</text>
-<text x="1096" y="27" text-anchor="end" class="meta">UPDATED 2027-01-01</text>
+<text x="1096" y="27" text-anchor="end" class="meta">UPDATED 2027-01-02</text>
 <style>.title{font:700 15px monospace;fill:#e9eaf2;letter-spacing:1px}.meta,.axis,.legend{font:13px monospace;fill:#929bad}</style>
-<line x1="70" y1="145" x2="1080" y2="145" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="148" text-anchor="end" class="axis">0</text><line x1="70" y1="123.25" x2="1080" y2="123.25" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="126.25" text-anchor="end" class="axis">0</text><line x1="70" y1="101.5" x2="1080" y2="101.5" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="104.5" text-anchor="end" class="axis">1</text><line x1="70" y1="79.75" x2="1080" y2="79.75" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="82.75" text-anchor="end" class="axis">1</text><line x1="70" y1="58" x2="1080" y2="58" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="61" text-anchor="end" class="axis">1</text>
-<path d="M 70.0 145.0 L 1080 145 L 70 145 Z" fill="#477fbe" opacity="0.16"/>
-<path d="M 70.0 145.0" fill="none" stroke="#80b9ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="70.0" cy="145.0" r="3" fill="#d94dbd"><title>2027-01-01 – 2027-01-01: 0 contributions</title></circle>
+<line x1="70" y1="145" x2="1080" y2="145" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="148" text-anchor="end" class="axis">0</text><line x1="70" y1="123.25" x2="1080" y2="123.25" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="126.25" text-anchor="end" class="axis">1</text><line x1="70" y1="101.5" x2="1080" y2="101.5" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="104.5" text-anchor="end" class="axis">1</text><line x1="70" y1="79.75" x2="1080" y2="79.75" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="82.75" text-anchor="end" class="axis">2</text><line x1="70" y1="58" x2="1080" y2="58" stroke="#343b4a" stroke-dasharray="3 5"/><text x="56" y="61" text-anchor="end" class="axis">2</text>
+<path d="M 70.0 58.0 L 1080 145 L 70 145 Z" fill="#477fbe" opacity="0.16"/>
+<path d="M 70.0 58.0" fill="none" stroke="#80b9ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="70.0" cy="58.0" r="3" fill="#d94dbd"><title>2027-01-01 – 2027-01-02: 2 contributions</title></circle>
 <text x="70" y="164" text-anchor="middle" class="axis">Jan</text>
-<text x="24" y="183" class="legend">0 TOTAL CONTRIBUTIONS · 1 WEEKS TRACKED</text>
+<text x="24" y="183" class="legend">2 TOTAL CONTRIBUTIONS · 1 WEEKS TRACKED</text>
 <text x="1096" y="183" text-anchor="end" class="legend">WEEKLY CONTRIBUTIONS</text>
 </svg>
